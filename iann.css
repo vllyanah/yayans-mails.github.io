@@ -1,0 +1,88 @@
+/* ===== EASY SETTINGS: change these ===== */
+:root {
+  --border-1: #23467a;   /* first letter border */
+  --border-2: #4a86c5;   /* second letter border */
+  --border-3: #8fc1ea;   /* third letter border */
+  --text-color: #2b5797; /* handwriting color */
+  --text-size: 4.4cqw;   /* handwriting size */
+  --text-align: left;    /* left, center or justify */
+  --tilt: -4deg;         /* 0deg = straight */
+  --gap: 24px;           /* space between envelopes */
+}
+
+/* ===== PAGE ===== */
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; padding: 24px; overflow-x: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+  font-family: Nunito, sans-serif; color: #112b4a;
+  background: conic-gradient(#dcebfa 25%, #f1f8fd 0 50%, #dcebfa 0 75%, #f1f8fd 0) 0 0 / 36px 36px;
+}
+.row { display: flex; justify-content: center; gap: var(--gap); width: 100%; max-width: 1200px; }
+
+/* ===== ENVELOPE ===== */
+.envelope {
+  position: relative; flex: 1; min-width: 0; max-width: 380px;
+  aspect-ratio: 4 / 3.4; container-type: inline-size;
+  transform: rotate(var(--tilt));
+}
+.back, .front { position: absolute; left: 0; right: 0; bottom: 0; }
+.back { height: 68%; background: #e3e9f1; box-shadow: 0 18px 30px #112b4a26; }
+.front {
+  height: 30%; background: #fbfcfe;
+  clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+}
+.flap {
+  position: absolute; left: 0; right: 0; bottom: 68%; height: 32%;
+  background: #fff; clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+/* ===== LETTER ===== */
+.letter {
+  position: absolute; left: 7%; right: 7%; top: 8%; height: 72%;
+  padding: 5% 6%; overflow: hidden;
+  background: #fff; border: 3px solid var(--border-1); box-shadow: 0 4px 12px #112b4a1f;
+  font-family: Caveat, cursive; font-weight: 500; font-size: var(--text-size); line-height: 1.2;
+  color: var(--text-color);
+}
+.envelope:nth-child(2) .letter { border-color: var(--border-2); }
+.envelope:nth-child(3) .letter { border-color: var(--border-3); }
+.letter h1 { font: 800 .65em Nunito, sans-serif; text-align: center; color: #112b4a; margin-bottom: 4%; }
+.letter p { text-align: var(--text-align); margin-bottom: 2%; overflow-wrap: break-word; }
+.letter .sign { text-align: right; margin: 0; }
+
+/* ===== BUTTON ===== */
+a { color: #fff; background: #112b4a; padding: 14px 28px; border-radius: 40px; text-decoration: none; font-weight: 800; }
+
+/* ===== PHONES ===== */
+@media (max-width: 700px) {
+  .row { flex-direction: column; align-items: center; }
+  .envelope { flex: none; width: 100%; }
+}
+
+a.envelope {
+  display: block;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  color: inherit;
+  font-weight: normal;
+  text-decoration: none;
+}
+
+/* LETTER IMAGE CONTAINER */
+.letter-image {
+    width: 100%;
+    max-width: 700px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+/* LETTER IMAGE */
+.letter-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+}
